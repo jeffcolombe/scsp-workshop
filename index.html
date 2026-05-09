@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Explorer · Stanford SNAP Facebook Dataset</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loading">
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p>Loading 4,039 nodes &amp; 88,234 connections…</p>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <aside id="sidebar">
+      <div class="sidebar-scroll">
+
+        <div class="sidebar-header">
+          <div>
+            <h1>Network Explorer</h1>
+            <p class="subtitle">Stanford SNAP · Facebook Dataset</p>
+          </div>
+          <button id="theme-btn" class="icon-btn" title="Toggle light / dark">
+            <span id="theme-icon">☀</span>
+          </button>
+        </div>
+
+        <div class="section">
+          <span class="section-label">View Mode</span>
+          <div class="segmented">
+            <button class="seg active" data-mode="full">Full Graph</button>
+            <button class="seg" data-mode="neighborhood">Neighborhood</button>
+          </div>
+          <p id="view-hint" class="hint">Showing all 4,039 nodes</p>
+        </div>
+
+        <div class="section">
+          <span class="section-label">Search Node</span>
+          <div class="row gap-sm">
+            <input id="search-input" type="number" placeholder="Node ID  (0 – 4038)" min="0" max="4038">
+            <button id="search-btn" class="btn-primary compact">Go</button>
+          </div>
+          <p id="search-error" class="hint error hidden"></p>
+        </div>
+
+        <div class="section">
+          <span class="section-label">Graph Overview</span>
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="metric-val" id="m-nodes">—</span>
+              <span class="metric-lbl">Nodes</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val" id="m-edges">—</span>
+              <span class="metric-lbl">Edges</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val" id="m-avg">—</span>
+              <span class="metric-lbl">Avg Degree</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val" id="m-max">—</span>
+              <span class="metric-lbl">Max Degree</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val" id="m-density">—</span>
+              <span class="metric-lbl">Density</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">1</span>
+              <span class="metric-lbl">Component</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" id="node-section" style="display:none">
+          <span class="section-label">Selected Node</span>
+          <div class="node-card">
+            <div class="row space-between">
+              <span class="node-badge" id="node-badge">Node 0</span>
+              <button id="deselect-btn" class="ghost-btn">✕ Clear</button>
+            </div>
+            <div class="node-metrics">
+              <div class="node-metric">
+                <span class="node-val" id="n-degree">—</span>
+                <span class="node-lbl">Connections</span>
+              </div>
+              <div class="node-metric">
+                <span class="node-val" id="n-cluster">—</span>
+                <span class="node-lbl">Clustering Coeff</span>
+              </div>
+              <div class="node-metric">
+                <span class="node-val" id="n-rank">—</span>
+                <span class="node-lbl">Degree Rank</span>
+              </div>
+            </div>
+            <p class="hint" id="n-hint"></p>
+          </div>
+        </div>
+
+        <div class="section">
+          <span class="section-label">Find Shortest Path</span>
+          <div class="path-fields">
+            <div class="row gap-sm">
+              <span class="path-lbl">From</span>
+              <input id="path-from" type="number" placeholder="Node ID" min="0" max="4038">
+            </div>
+            <div class="row gap-sm">
+              <span class="path-lbl">To</span>
+              <input id="path-to" type="number" placeholder="Node ID" min="0" max="4038">
+            </div>
+          </div>
+          <button id="path-btn" class="btn-primary full-w">Find Path</button>
+          <p class="hint muted">Ctrl+click sets From · Shift+click sets To &amp; runs</p>
+          <div id="path-result" style="display:none"></div>
+        </div>
+
+        <div class="section">
+          <span class="section-label">Node Color · Degree</span>
+          <canvas id="legend-canvas" width="220" height="10"></canvas>
+          <div class="row space-between" style="margin-top:4px">
+            <span class="hint">Low</span>
+            <span class="hint" id="legend-max">—</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <main id="canvas-wrapper">
+      <canvas id="graph-canvas"></canvas>
+      <div id="tooltip" class="tooltip hidden"></div>
+      <div id="canvas-hint">Scroll to zoom · Drag to pan · Click a node to explore</div>
+      <button id="fit-btn" class="fit-btn" title="Fit to view">⊡</button>
+    </main>
+  </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
